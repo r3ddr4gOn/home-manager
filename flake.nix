@@ -11,6 +11,21 @@
       url = "github:nix-community/nixGL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    niri.url = "github:sodiboo/niri-flake";
+    dgop = {
+      url = "github:AvengeMedia/dgop";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dms-cli = {
+      url = "github:AvengeMedia/danklinux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dankMaterialShell = {
+      url = "github:AvengeMedia/DankMaterialShell";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.dgop.follows = "dgop";
+      inputs.dms-cli.follows = "dms-cli";
+    };
   };
 
   outputs =
@@ -19,6 +34,8 @@
       nixpkgs,
       home-manager,
       nixGL,
+      niri,
+      dankMaterialShell,
       ...
     }:
     {
@@ -48,9 +65,15 @@
         };
         extraSpecialArgs = {
           inherit nixGL;
+          inherit niri;
+          inherit dankMaterialShell;
           local = import ./local.nix;
         };
-        modules = [ ./home.nix ];
+        modules = [
+          niri.homeModules.niri
+          dankMaterialShell.homeModules.dankMaterialShell.default
+          ./home.nix
+        ];
       };
     };
 }

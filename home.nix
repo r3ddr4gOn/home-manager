@@ -3,6 +3,7 @@
   pkgs,
   lib,
   nixGL,
+  dankMaterialShell,
   local,
   ...
 }:
@@ -36,6 +37,13 @@ in
     username = local.username;
     homeDirectory = "/home/${local.username}";
     stateVersion = "25.05"; # should be changed manually after reading the home-manager upgrade notes
+    keyboard = {
+      layout = "us";
+      variant = "altgr-intl";
+      options = [
+        "caps:escape"
+      ];
+    };
     packages = with pkgs; [
       bat
       choose
@@ -47,6 +55,7 @@ in
       fd
       fzf
       jq
+      kanshi
       kdiff3
       lazygit
       lsd
@@ -65,6 +74,7 @@ in
       ruff
       sd
       serpl
+      # shikane try again sometime instead of kanshi
       silver-searcher
       skim
       starship
@@ -72,6 +82,7 @@ in
       tldr
       ty
       uv
+      xwayland-satellite
       yazi
       zellij
     ];
@@ -498,6 +509,13 @@ in
       whitespace-error-style = "22 reverse";
     };
   };
+
+  programs.niri.enable = true;
+  xdg.configFile."niri".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/niri";
+  programs.dankMaterialShell.enable = true;
+  xdg.configFile."DankMaterialShell".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/DankMaterialShell";
 
   xdg.configFile."moxide/settings.toml".source = tomlFormat.generate "settings.toml" {
     new_file_folder_path = "/home/${local.username}/notes/devel/";
