@@ -410,42 +410,40 @@ in
 
   programs.git = {
     enable = true;
-    userName = "Rouven Rastetter";
-    userEmail = "rouven.rastetter@firaweb.de";
-    aliases = {
-      co = "checkout";
-      cp = "cherry-pick";
-      cpc = "cherry-pick --continue";
-      cpa = "cherry-pick --abort";
-      ci = "commit";
-      cim = "commit -m";
-      cir = "commit --reuse-message=HEAD@{1}";
-      cif = "commit --fixup";
-      conb = "branch --contains";
-      cont = "tag --contains";
-      d = "diff";
-      dno = "diff --name-only";
-      dc = "diff --cached"; # same as ds?
-      ds = "diff --staged";
-      hist = "log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short";
-      l = "log --oneline --graph --decorate --topo-order";
-      la = "l --all";
-      p = "push";
-      pf = "push --force-with-lease";
-      rb = "rebase";
-      rbi = "rebase --interactive";
-      rbif = "!GIT_SEQUENCE_EDITOR=true git rebase --interactive --autosquash";
-      rbc = "rebase --continue";
-      rba = "rebase --abort";
-      rio = "rebase --interactive origin/master";
-      ro = "rebase origin/master";
-      rs = "reset";
-      rsh = "reset --hard";
-      st = "status";
-      stnu = "status --untracked-files=no";
-    };
-    extraConfig = {
+    settings = {
       advice.detachedHead = false;
+      alias = {
+        co = "checkout";
+        cp = "cherry-pick";
+        cpc = "cherry-pick --continue";
+        cpa = "cherry-pick --abort";
+        ci = "commit";
+        cim = "commit -m";
+        cir = "commit --reuse-message=HEAD@{1}";
+        cif = "commit --fixup";
+        conb = "branch --contains";
+        cont = "tag --contains";
+        d = "diff";
+        dno = "diff --name-only";
+        dc = "diff --cached"; # same as ds?
+        ds = "diff --staged";
+        hist = "log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short";
+        l = "log --oneline --graph --decorate --topo-order";
+        la = "l --all";
+        p = "push";
+        pf = "push --force-with-lease";
+        rb = "rebase";
+        rbi = "rebase --interactive";
+        rbif = "!GIT_SEQUENCE_EDITOR=true git rebase --interactive --autosquash";
+        rbc = "rebase --continue";
+        rba = "rebase --abort";
+        rio = "rebase --interactive origin/master";
+        ro = "rebase origin/master";
+        rs = "reset";
+        rsh = "reset --hard";
+        st = "status";
+        stnu = "status --untracked-files=no";
+      };
       core = {
         sparsecheckout = true;
         whitespace = "trailing-space,space-before-tab";
@@ -473,26 +471,32 @@ in
         enabled = true;
         autoupdate = true;
       };
-      # safe = [ { directory = "/work"; } ];
-    };
-    delta = {
-      enable = true;
-      options = {
-        dark = true;
-        decorations = {
-          commit-decoration-style = "bold yellow box ul";
-          file-decoration-style = "none";
-          file-style = "bold yellow ul";
-        };
-        features = "decorations";
-        line-numbers = true;
-        navigate = true;
-        side-by-side = true;
-        whitespace-error-style = "22 reverse";
+      user = {
+        email = "rouven.rastetter@firaweb.de";
+        name = "Rouven Rastetter";
       };
+      # safe = [ { directory = "/work"; } ];
     };
     ignores = [ ".envrc" ];
     lfs.enable = true;
+  };
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      dark = true;
+      decorations = {
+        commit-decoration-style = "bold yellow box ul";
+        file-decoration-style = "none";
+        file-style = "bold yellow ul";
+      };
+      features = "decorations";
+      line-numbers = true;
+      navigate = true;
+      side-by-side = true;
+      whitespace-error-style = "22 reverse";
+    };
   };
 
   xdg.configFile."moxide/settings.toml".source = tomlFormat.generate "settings.toml" {
