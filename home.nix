@@ -54,6 +54,7 @@ in
       eza
       fd
       fzf
+      htop
       jameica
       jq
       kanshi
