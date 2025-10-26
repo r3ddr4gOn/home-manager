@@ -54,6 +54,7 @@ in
       eza
       fd
       fzf
+      jameica
       jq
       kanshi
       kdiff3
